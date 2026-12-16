@@ -71,6 +71,7 @@ export function UploadForm() {
           )}
         </button>
         {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+        <p className="mt-4 text-center text-xs leading-6 text-ink-mute">⚖️ AI 審查結果僅供參考，不構成法律意見；重要合約請諮詢專業律師。</p>
       </form>
 
       {result && (

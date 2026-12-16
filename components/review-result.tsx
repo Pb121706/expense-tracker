@@ -17,6 +17,11 @@ export function ReviewResult({ contract }: { contract: ContractRecord }) {
 
   return (
     <section className="space-y-6">
+      {/* 法律免責提醒：放在結果最上方，確保使用者一定會看到 */}
+      <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm leading-6 text-amber-900">
+        <span aria-hidden>⚖️</span>
+        <span>AI 審查結果僅供參考，不構成法律意見；重要合約請諮詢專業律師。</span>
+      </p>
       <div className="card p-7 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -99,7 +104,6 @@ export function ReviewResult({ contract }: { contract: ContractRecord }) {
         </div>
       )}
 
-      <p className="text-center text-xs text-ink-mute">AI 審查結果僅供參考，重要合約請諮詢專業律師。</p>
     </section>
   );
 }
