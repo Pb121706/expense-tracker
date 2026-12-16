@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── 設計色票：墨色文字 + 梅紫重點色，搭配淡薰衣草紫與淡粉的背景 ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #1d1828; /* 主要文字、深色按鈕 */
+  --color-ink-soft: #4a4458; /* 次要文字 */
+  --color-ink-mute: #8a8398; /* 說明文字 */
+  --color-plum: #6b4f9e; /* 重點色 */
+  --color-plum-deep: #3e2c63;
+  --color-rose: #c9839a;
+  --color-line: #e8e1ee; /* 細框線 */
+  --color-paper: #fdfbfe; /* 卡片底色 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  /* 淡紫到淡粉的底色，左上與右上各一團柔和光暈；捲動時固定不動 */
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(221 208 247 / 0.55), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 0%, rgb(250 214 226 / 0.5), transparent 60%),
+    linear-gradient(160deg, #f8f4ff 0%, #fbf6fb 50%, #fff4f6 100%);
+  background-attachment: fixed;
+  font-feature-settings: "palt";
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: rgb(107 79 158 / 0.18);
+}
+
+/* ── 共用元件樣式：各頁面直接用 class 名稱，確保全站一致 ── */
+@layer components {
+  .card {
+    border: 1px solid var(--color-line);
+    background: rgb(253 251 254 / 0.82);
+    backdrop-filter: blur(12px);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 1px 2px rgb(29 24 40 / 0.04),
+      0 12px 32px -12px rgb(62 44 99 / 0.12);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-plum-deep) 100%);
+    padding: 0.75rem 1.75rem;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 24px -8px rgb(62 44 99 / 0.55);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      opacity 0.2s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -8px rgb(62 44 99 / 0.6);
+  }
+  .btn-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(29 24 40 / 0.15);
+    background: rgb(255 255 255 / 0.6);
+    padding: 0.75rem 1.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    letter-spacing: 0.05em;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgb(29 24 40 / 0.3);
+    background: white;
+  }
+
+  /* 小標：全大寫、加寬字距的英文或短中文 */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-plum);
+  }
+
+  .field {
+    margin-top: 0.5rem;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: white;
+    padding: 0.7rem 1rem;
+    color: var(--color-ink);
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:focus {
+    border-color: var(--color-plum);
+    box-shadow: 0 0 0 4px rgb(107 79 158 / 0.12);
+  }
+
+  .link {
+    color: var(--color-plum);
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
 }
