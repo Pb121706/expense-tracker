@@ -11,8 +11,9 @@
   --color-line: #e8e1ee; /* 細框線 */
   --color-paper: #fdfbfe; /* 卡片底色 */
 
-  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
+  /* 霞鶩文楷（圓潤的楷書）為主；網路字型還沒載入時先用電腦內建的標楷體 */
+  --font-sans: var(--font-wenkai), "標楷體", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
+  --font-serif: var(--font-wenkai), "標楷體", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
 }
 
 body {
@@ -32,6 +33,34 @@ body {
 }
 
 /* ── 共用元件樣式：各頁面直接用 class 名稱，確保全站一致 ── */
+/* ── 捲動淡入：元素進入畫面時由下往上浮現（Reveal 元件加上 data-visible） ── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 視差元素由 JS 每一幀更新位置，提示瀏覽器預先最佳化 */
+.parallax {
+  will-change: transform;
+}
+
+/* 使用者在系統設定「減少動態效果」時，關掉所有動畫 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @layer components {
   .card {
     border: 1px solid var(--color-line);

@@ -25,7 +25,7 @@ async function HistoryList() {
   if (contracts.length === 0) {
     return (
       <div className="card mt-10 p-14 text-center">
-        <p className="font-serif text-xl font-semibold">還沒有審查紀錄</p>
+        <p className="font-serif text-xl font-normal">還沒有審查紀錄</p>
         <p className="mt-2 text-sm text-ink-mute">上傳第一份合約，審查結果會自動保存在這裡。</p>
         <Link href="/review" className="btn-primary mt-8">
           上傳第一份合約
@@ -44,7 +44,7 @@ async function HistoryList() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate font-serif text-lg font-semibold tracking-wide">{c.review?.contractType}</p>
+                <p className="truncate font-serif text-lg font-normal tracking-wide">{c.review?.contractType}</p>
                 <p className="mt-1 truncate text-sm text-ink-mute">
                   {c.fileName} · {formatFileSize(c.fileSize)} · {formatDateTime(c.createdAt)}
                 </p>
@@ -67,7 +67,7 @@ export default function HistoryPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 pt-16">
       <p className="eyebrow">History</p>
-      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-wide sm:text-4xl">歷史紀錄</h1>
+      <h1 className="mt-4 font-serif text-3xl font-normal tracking-wide sm:text-4xl">歷史紀錄</h1>
       <p className="mt-4 leading-8 text-ink-soft">你審查過的合約，只有你自己看得到。</p>
       <Suspense fallback={<p className="mt-10 text-sm text-ink-mute">載入中…</p>}>
         <HistoryList />

@@ -11,7 +11,7 @@ export function Logo() {
           <path d="m9 14 2 2 4-4.5" strokeLinecap="round" strokeLinejoin="round" stroke="#e7c9d5" />
         </svg>
       </span>
-      <span className="font-serif text-lg font-semibold tracking-wide text-ink">AI 合約審查器</span>
+      <span className="font-serif text-lg font-normal tracking-wide text-ink">AI 合約審查器</span>
     </Link>
   );
 }

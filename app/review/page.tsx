@@ -8,7 +8,7 @@ export default function ReviewPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 pt-16">
       <p className="eyebrow">New Review</p>
-      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-wide sm:text-4xl">審查一份合約</h1>
+      <h1 className="mt-4 font-serif text-3xl font-normal tracking-wide sm:text-4xl">審查一份合約</h1>
       <p className="mt-4 leading-8 text-ink-soft">上傳 PDF、Word（.docx）或純文字檔，4 MB 以內。AI 會逐條檢視並標出風險條款。</p>
       <UploadForm />
     </div>

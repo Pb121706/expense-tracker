@@ -4,7 +4,7 @@ import { LevelBadge } from "./level-badge";
 
 function SectionTitle({ children, count }: { children: React.ReactNode; count?: number }) {
   return (
-    <h3 className="flex items-baseline gap-2 font-serif text-lg font-semibold tracking-wide">
+    <h3 className="flex items-baseline gap-2 font-serif text-lg font-normal tracking-wide">
       {children}
       {count !== undefined && <span className="font-sans text-sm font-normal text-ink-mute">{count} 項</span>}
     </h3>
@@ -21,7 +21,7 @@ export function ReviewResult({ contract }: { contract: ContractRecord }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs tracking-widest text-ink-mute">審查結果</p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold tracking-wide">{review.contractType}</h2>
+            <h2 className="mt-1 font-serif text-2xl font-normal tracking-wide">{review.contractType}</h2>
           </div>
           <LevelBadge level={review.riskLevel} />
         </div>
